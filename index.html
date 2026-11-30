@@ -3,1451 +3,262 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jagbir Singh — Portfolio</title>
+  <title>Jagbir Singh — Mechanical &amp; Design Engineer</title>
+  <meta name="description" content="Jagbir Singh, Mechanical Engineer and Design Engineer. 3D CAD modelling, engineering drawings and CFD simulation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
+    *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --bg: #0c0c0c;
-      --bg-card: #151515;
-      --bg-card-hover: #1a1a1a;
-      --text: #e8e4df;
-      --text-dim: #8a8580;
-      --accent: #d4a052;
-      --accent-dim: #b8863a;
-      --border: #2a2725;
-      --nav-bg: rgba(12, 12, 12, 0.7);
-      --nav-bg-solid: rgba(12, 12, 12, 0.95);
-      --accent-soft: rgba(212, 160, 82, 0.1);
-      --accent-line: rgba(212, 160, 82, 0.2);
-      --accent-faint: rgba(212, 160, 82, 0.06);
-      --placeholder: #1a1a1a;
-      --serif: 'Instrument Serif', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
+      --bg: #0F2740;
+      --card: #13314F;
+      --text: #E6EEF7;
+      --dim: #A9BCD0;
+      --soft: #C3D2E2;
+      --accent: #FBBF24;
+      --line: rgba(230, 238, 247, 0.18);
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --head: 'Space Grotesk', system-ui, sans-serif;
     }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: var(--sans);
-      background: var(--bg);
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ─── GRAIN OVERLAY ─── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      padding: 1.2rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
-      transition: all 0.3s ease;
-    }
-
-    .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-    }
-
-    .nav-links { display: flex; gap: 2rem; }
-
-    .nav-links a {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-
-    .hamburger span {
-      width: 24px;
-      height: 2px;
-      background: var(--text);
-      transition: all 0.3s;
-    }
-
-    /* ─── HERO ─── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 2.5rem 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.2s forwards;
-    }
-
-    .hero h1 {
-      font-family: 'Roboto', system-ui, sans-serif;
-      font-size: clamp(2.6rem, 7vw, 5.5rem);
-      line-height: 1.08;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.4s forwards;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      font-size: 1.15rem;
-      color: var(--text-dim);
-      max-width: 560px;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.6s forwards;
-    }
-
-    .hero-cta {
-      margin-top: 2.5rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.8s forwards;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 2rem;
-      font-family: var(--sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dim);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-dim);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 1s forwards;
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-      animation: scrollPulse 2s ease infinite;
-    }
-
-    /* ─── SECTIONS ─── */
-    section {
-      padding: 6rem 2.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 400;
-      margin-bottom: 1rem;
-      line-height: 1.15;
-    }
-
-    .section-desc {
-      color: var(--text-dim);
-      max-width: 600px;
-      margin-bottom: 3rem;
-      font-size: 1.05rem;
-      line-height: 1.7;
-    }
-
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* ─── PROJECT CARDS ─── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transition: all 0.4s ease;
-      position: relative;
-      cursor: default;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent-dim);
-      background: var(--bg-card-hover);
-      transform: translateY(-4px);
-    }
-
-    .project-img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(20%);
-      transition: filter 0.4s ease;
-    }
-
-    .project-video {
-      width: 100%;
-      height: 240px;
-      object-fit: contain;
-      display: block;
-      background: #ffffff;
-    }
-
-    .project-card:hover .project-img {
-      filter: grayscale(0%);
-    }
-
-    .project-body {
-      padding: 1.5rem;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .tag {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 0.3rem 0.7rem;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-line);
-      font-weight: 600;
-    }
-
-    .project-card h3 {
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 400;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-card p {
-      color: var(--text-dim);
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
-
-    /* ─── FULL-WIDTH PROJECT ─── */
-    .project-feature {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-bottom: 3rem;
-      transition: border-color 0.3s;
-    }
-
-    .project-feature:hover { border-color: var(--accent-dim); }
-
-    .feature-images {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-    }
-
-    .feature-images img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      min-height: 200px;
-    }
-
-    .feature-images img.span-2 {
-      grid-column: span 2;
-    }
-
-    .feature-body {
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .feature-body h3 {
-      font-family: var(--serif);
-      font-size: 1.8rem;
-      font-weight: 400;
-      margin-bottom: 1rem;
-    }
-
-    .feature-body p {
-      color: var(--text-dim);
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-
-    /* ─── EXPERIENCE TIMELINE ─── */
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-      border-left: 1px solid var(--border);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-bottom: 3rem;
-    }
-
-    .timeline-item:last-child { padding-bottom: 0; }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -2rem;
-      top: 0.4rem;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      transform: translateX(-50%) rotate(45deg);
-    }
-
-    .timeline-year {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-item h3 {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      font-weight: 400;
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-item p {
-      color: var(--text-dim);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .lesson {
-      margin-top: 0.75rem;
-      padding: 0.8rem 1rem;
-      background: var(--accent-faint);
-      border-left: 2px solid var(--accent);
-      font-size: 0.85rem;
-      color: var(--text);
-      font-style: italic;
-    }
-
-    /* ─── SKILLS ─── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .skill-group {
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-
-    .skill-group h4 {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 400;
-      margin-bottom: 0.75rem;
-      color: var(--accent);
-    }
-
-    .skill-group ul {
-      list-style: none;
-    }
-
-    .skill-group li {
-      color: var(--text-dim);
-      font-size: 0.85rem;
-      padding: 0.3rem 0;
-      padding-left: 1rem;
-      position: relative;
-    }
-
-    .skill-group li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--border);
-    }
-
-    /* ─── CONTACT ─── */
-    .contact-section {
-      text-align: center;
-      padding: 8rem 2.5rem;
-    }
-
-    .contact-section .section-title {
-      margin-bottom: 1rem;
-    }
-
-    .contact-email {
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 3vw, 2rem);
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s;
-    }
-
-    .contact-email:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 2rem 2.5rem;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ─── IMAGE GALLERY ─── */
-    .gallery-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-    }
-
-    .gallery-row img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      transition: all 0.3s;
-    }
-
-    .gallery-row img:hover {
-      border-color: var(--accent-dim);
-    }
-
-    /* ─── VIDEO EMBED ─── */
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      margin-top: 1rem;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-
-    .video-wrapper video {
-      width: 100%;
-      display: block;
-    }
-
-    /* ─── LIGHTBOX ─── */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(10px);
-      justify-content: center;
-      align-items: center;
-      cursor: zoom-out;
-    }
-
-    .lightbox.active { display: flex; }
-
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 90vh;
-      object-fit: contain;
-    }
-
-    /* ─── ANIMATIONS ─── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--nav-bg-solid);
-        backdrop-filter: blur(20px);
-        flex-direction: column;
-        padding: 1.5rem;
-        gap: 1rem;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links.open { display: flex; }
-
-      .hamburger { display: flex; }
-
-      .hero { padding: 7rem 1.5rem 4rem; }
-
-      section { padding: 4rem 1.5rem; }
-
-      .projects-grid { grid-template-columns: 1fr; }
-
-      .project-feature {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-images { min-height: 250px; }
-
-      .feature-body { padding: 1.5rem; }
-
-      .gallery-row {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero-scroll { display: none; }
-    }
-
-    /* ─── SOFTWARE CASE STUDY ─── */
-    .case-study {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      margin-bottom: 3rem;
-      transition: border-color 0.3s;
-    }
-
-    .case-study:hover { border-color: var(--accent-dim); }
-
-    .case-video {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: #0a0a0a;
-    }
-
-    .case-video iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .case-top {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      align-items: center;
-    }
-
-    .case-top .case-video { order: 2; }
-
-    .case-intro { padding: 2rem 2.5rem; }
-
-    .case-intro h3 {
-      font-family: var(--serif);
-      font-size: 2.2rem;
-      font-weight: 400;
-      margin-bottom: 1rem;
-    }
-
-    .case-intro p {
-      color: var(--text-dim);
-      max-width: 760px;
-    }
-
-    .case-part {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 2.5rem;
-      padding: 2.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .case-part + .case-part { margin-top: 0; }
-
-    .case-part-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .case-part h4 {
-      font-family: var(--serif);
-      font-size: 1.6rem;
-      font-weight: 400;
-      margin-bottom: 1rem;
-    }
-
-    .case-part p {
-      color: var(--text-dim);
-      margin-bottom: 1rem;
-    }
-
-    .case-part ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .case-part li {
-      color: var(--text-dim);
-      padding-left: 1.2rem;
-      position: relative;
-    }
-
-    .case-part li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.65em;
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-    }
-
-    .case-shots {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .case-shots figure { margin: 0; }
-
-    .case-shots img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border: 1px solid var(--border);
-    }
-
-    .case-shots figcaption {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-top: 0.5rem;
-    }
-
-    .case-shots .shot-extra { display: none; }
-
-    .shots-more {
-      align-self: flex-start;
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      padding: 0.55rem 1rem;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-    .shots-more:hover { border-color: var(--accent); }
-
-    .lightbox { flex-direction: column; gap: 1rem; }
-    .lightbox img { max-height: 80vh; }
-    .lb-caption { color: #ccc; font-size: 0.9rem; text-align: center; max-width: 80vw; }
-    .lb-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(255,255,255,0.08); border: none; color: #fff;
-      font-size: 2rem; width: 3rem; height: 3rem; cursor: pointer; display: none;
-    }
-    .lb-nav:hover { background: rgba(255,255,255,0.18); }
-    .lb-prev { left: 1.5rem; }
-    .lb-next { right: 1.5rem; }
-    .lightbox.gallery .lb-nav { display: block; }
-
-    .case-cover { margin: 0; position: relative; }
-
-    .case-cover img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: opacity 0.3s;
-    }
-
-    .case-cover:hover img { opacity: 0.9; }
-
-    .case-cover figcaption {
-      position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #fff;
-      background: rgba(0, 0, 0, 0.6);
-      padding: 0.35rem 0.7rem;
-      pointer-events: none;
-    }
-
-    .case-facts {
-      list-style: none;
-      margin-top: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      max-width: 860px;
-    }
-
-    .case-facts li {
-      color: var(--text-dim);
-      padding-left: 1.2rem;
-      position: relative;
-    }
-
-    .case-facts li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.65em;
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-    }
-
-    .case-facts strong { color: var(--text); font-weight: 600; }
-
-    @media (max-width: 900px) {
-      .case-part { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; }
-      .case-top { grid-template-columns: 1fr; }
-      .case-top .case-video { order: 0; }
-      .case-intro { padding: 1.5rem; }
-      .case-intro h3 { font-size: 1.8rem; }
-      .case-cover figcaption { font-size: 0.6rem; right: 0.4rem; bottom: 0.4rem; padding: 0.2rem 0.45rem; }
-    }
-
-    @media (max-width: 480px) {
-      .skills-grid { grid-template-columns: 1fr; }
-      .gallery-row { grid-template-columns: 1fr; }
-    }
-
-    /* ─── THEME: warm paper, near-black text, brick red ─── */
-    :root {
-      --bg: #f7f4ee; --bg-card: #fffdf9; --bg-card-hover: #efebe3;
-      --text: #1c1a17; --text-dim: #5e5850; --accent: #b3261e; --accent-dim: #8f1d17;
-      --border: #e2dcd1;
-      --nav-bg: rgba(247, 244, 238, 0.8); --nav-bg-solid: rgba(247, 244, 238, 0.97);
-      --accent-soft: rgba(179, 38, 30, 0.08); --accent-line: rgba(179, 38, 30, 0.3); --accent-faint: rgba(179, 38, 30, 0.05);
-      --placeholder: #efebe3;
-    }
-    body { background-color: var(--bg); background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2724%27%20height%3D%2724%27%3E%3Ccircle%20cx%3D%272%27%20cy%3D%272%27%20r%3D%271.1%27%20fill%3D%27%231a1a1a%27%20fill-opacity%3D%270.13%27/%3E%3C/svg%3E"); }
-    body::before { display: none; }
-    .btn-primary { color: #fff; }
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); }
+    a:hover { color: #FDE68A; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 5% 72px; }
+
+    /* Header */
+    header { padding: 64px 0 32px; }
+    .eyebrow { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+    h1 { margin: 0; font-family: var(--head); font-size: clamp(44px, 6.5vw, 76px); line-height: 1; letter-spacing: -0.02em; }
+    .role { margin: 14px 0 0; font-size: 22px; font-weight: 600; }
+    .summary { margin: 6px 0 0; font-size: 17px; color: var(--dim); }
+    .tagline { margin: 20px 0 0; display: inline-block; padding: 10px 16px; border: 1.5px dashed var(--accent); font-family: var(--mono); font-size: 18px; color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn { padding: 12px 20px; text-decoration: none; font-weight: 600; border-radius: 4px; border: 1.5px solid var(--text); color: var(--text); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+    .btn-primary:hover { color: var(--bg); background: #FDE68A; }
+
+    /* Skills */
+    .skills { padding: 22px 24px; border: 1px solid rgba(230,238,247,0.25); background: rgba(15,39,64,0.85); display: flex; flex-direction: column; gap: 10px; }
+    .skill-line { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+    .skill-label { width: 120px; flex-shrink: 0; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; }
+    .skill-text { flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.6; }
+
+    /* Projects */
+    section { padding-top: 44px; }
+    h2 { margin: 0 0 18px; font-family: var(--head); font-size: 30px; }
+    .section-note { margin: -12px 0 16px; font-size: 15px; color: var(--dim); }
+    .projects { display: flex; flex-wrap: wrap; gap: 16px; }
+    .project { flex: 1 1 480px; display: flex; flex-wrap: wrap; gap: 16px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+    .thumb { width: 176px; height: 110px; flex-shrink: 0; overflow: hidden; background: #FFFFFF; border-radius: 4px; display: block; }
+    .thumb img, .thumb video { width: 100%; height: 100%; display: block; }
+    .thumb img { object-fit: cover; }
+    .thumb video { object-fit: contain; }
+    .project-body { flex: 1 1 220px; min-width: 0; }
+    .project h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    .project p { margin: 5px 0 8px; font-size: 14px; color: var(--soft); }
+    .project .skills-used, .other .skills-used { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .project .more { font-size: 13px; }
+
+    /* Other projects */
+    .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .other { padding: 12px; border: 1px dashed rgba(230,238,247,0.3); border-radius: 6px; }
+    .other-media { height: 150px; overflow: hidden; border-radius: 4px; background: #1B3D60; margin-bottom: 10px; }
+    .other-media img, .other-media iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+    .other h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .other p { margin: 4px 0 6px; font-size: 13px; color: var(--soft); }
+    .other .skills-used { font-size: 11px; }
+    .other .more { display: inline-block; margin-top: 6px; font-size: 13px; }
+
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--dim); }
+
+    @media (max-width: 560px) {
+      .thumb { width: 100%; height: 190px; }
+      .skill-label { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
+<div class="wrap">
 
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo">Jagbir Singh</a>
-    <div class="nav-links" id="navLinks">
-      <a href="#software">Software</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Journey</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- HERO -->
-  <header class="hero">
-    <div class="hero-eyebrow">Learner · Problem Solver · Experimenter</div>
-    <h1>I build, test,<br>and <em>iterate</em>.</h1>
-    <p class="hero-sub">
-      I start with a problem, build a first version, get feedback and keep improving it. Most of what I know I learned this way, from an AI-powered German tutor to CAD drawings, CFD simulations and a concrete staircase. I enjoy trying new tools and ideas to see what works.
-    </p>
-    <div class="hero-cta">
-      <a href="#software" class="btn btn-primary">View Work ↓</a>
-      <a href="#contact" class="btn btn-outline">Get in Touch</a>
-    </div>
-    <div class="hero-scroll">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
+  <header>
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1>Jagbir Singh</h1>
+    <p class="role">Mechanical Engineer · Design Engineer</p>
+    <p class="summary">3D CAD modelling, engineering drawings and CFD simulation.</p>
+    <p class="tagline">I build, test, and iterate.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn" href="mailto:jagbir.singh.contact@gmail.com">Contact</a>
     </div>
   </header>
 
-  <div class="divider"></div>
-
-  <!-- SOFTWARE -->
-  <section id="software">
-    <div class="reveal">
-      <div class="section-label">01 — Software</div>
-      <h2 class="section-title">AI Products</h2>
-      <p class="section-desc">
-        Tools I have built with AI to solve problems I ran into myself.
-      </p>
-    </div>
-
-    <div class="case-study reveal">
-      <div class="case-top">
-      <div class="case-video">
-        <iframe src="https://www.youtube.com/embed/rqeD-rA6rO0" title="German Tutor — web app and browser extension demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-
-      <div class="case-intro">
-        <div class="project-tags">
-          <span class="tag">AI</span>
-          <span class="tag">Web App</span>
-          <span class="tag">Browser Extension</span>
-          <span class="tag">Language Learning</span>
-        </div>
-        <h3>German Tutor — Web App & Browser Extension</h3>
-        <p>
-          An AI-powered system for learning German, made of two parts. The browser extension helps with reading and listening while you watch shows. The web app helps with writing, through conversations tailored to each learner.
-        </p>
-      </div>
-
-      </div>
-
-      <div class="case-part">
-        <div>
-          <div class="case-part-label">Part 1 · Reading & Listening</div>
-          <h4>Browser Extension for Netflix</h4>
-          <p>
-            Most subtitle extensions look words up in a dictionary. This one uses AI to translate each subtitle and give the meaning of every word in the context of that sentence.
-          </p>
-          <ul>
-            <li>Colour-codes nouns by gender (der, die, das).</li>
-            <li>Marks grammatical cases and labels parts of speech, verb forms and tenses.</li>
-            <li>A side panel lists all subtitles, so you can jump to any line.</li>
-            <li>An AI discussion panel next to the video, where you can ask about any line you find confusing.</li>
-          </ul>
-        </div>
-        <div class="case-shots">
-          <figure>
-            <img src="assets/german-ext-annotations.jpg" alt="Netflix player with colour-coded German subtitle annotations and a subtitle list" class="project-img" loading="lazy">
-            <figcaption>Colour-coded annotations under the video, with the full subtitle list on the right.</figcaption>
-          </figure>
-          <figure class="shot-extra">
-            <img src="assets/german-ext-ai-panel.jpg" alt="AI discussion panel explaining German cases for a subtitle line" class="project-img" loading="lazy">
-            <figcaption>The AI discussion panel, open on the current subtitle line.</figcaption>
-          </figure>
-          <button type="button" class="shots-more">View all 2 screenshots →</button>
-        </div>
-      </div>
-
-      <div class="case-part">
-        <div>
-          <div class="case-part-label">Part 2 · Writing</div>
-          <h4>Web App: a Personal German Teacher</h4>
-          <p>
-            During setup, learners answer questions such as why they are learning German, their current level, which exam they plan to take, and what their interests are.
-          </p>
-          <ul>
-            <li>The AI chat is tailored to the learner's profile, so practice is about topics they care about.</li>
-            <li>Learners can write in a mix of German and English. The AI corrects the mistakes and explains them with a sentence breakdown.</li>
-            <li>Nouns, cases and parts of speech are colour-coded, the same way as in the extension.</li>
-            <li>Each sentence has its own discussion thread, so questions about it stay in one place.</li>
-            <li>Read-aloud, flashcards, a list of past conversations, and a light/dark mode toggle.</li>
-          </ul>
-        </div>
-        <div class="case-shots">
-          <figure>
-            <img src="assets/german-webapp-correction.jpg" alt="German tutor web app correcting a mixed-language sentence with a colour-coded breakdown" class="project-img" loading="lazy">
-            <figcaption>A mixed-language message, corrected with a sentence breakdown.</figcaption>
-          </figure>
-          <figure class="shot-extra">
-            <img src="assets/german-webapp-discuss.jpg" alt="Sentence breakdown with a Discuss this sentence link and a list of corrections" class="project-img" loading="lazy">
-            <figcaption>"Discuss this sentence" opens a separate thread for that sentence.</figcaption>
-          </figure>
-          <figure class="shot-extra">
-            <img src="assets/german-webapp-dark.jpg" alt="German tutor web app in dark mode" class="project-img" loading="lazy">
-            <figcaption>Dark mode.</figcaption>
-          </figure>
-          <button type="button" class="shots-more">View all 3 screenshots →</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="reveal">
-      <div class="section-label">02 — Projects</div>
-      <h2 class="section-title">Design & Engineering</h2>
-      <p class="section-desc">
-        A collection of work spanning CAD modelling, CFD simulation, architectural design, and hands-on construction — from concept to reality.
-      </p>
-    </div>
-
-    <!-- STAIRCASE FEATURE -->
-    <div class="project-feature reveal">
-      <div class="feature-images">
-        <img src="assets/staircase-drawing.jpg" alt="Staircase CAD drawing with dimensions" class="span-2">
-        <img src="assets/staircase-finished-1.jpg" alt="Completed staircase front view">
-        <img src="assets/staircase-finished-2.jpg" alt="Completed staircase top view">
-      </div>
-      <div class="feature-body">
-        <div class="project-tags">
-          <span class="tag">CAD</span>
-          <span class="tag">Construction</span>
-          <span class="tag">Self-taught</span>
-        </div>
-        <h3>Residential Staircase — From Drawing to Concrete</h3>
-        <p>
-          Designed a complete residential staircase by self-learning through YouTube tutorials. Created a detailed 2D CAD plan with precise dimensions — 10'8" total rise, 18'9" total run, 7" risers, and 10" treads at 33" clear width.
-        </p>
-        <p>
-          The design was then built by masons on-site as part of a larger house renovation project that I managed end-to-end.
-        </p>
-      </div>
-    </div>
-
-    <!-- SLUG BUBBLE CFD -->
-    <div class="case-study reveal">
-      <figure class="case-cover">
-        <img src="assets/slug-bubble-cover.jpg" alt="Ansys Fluent volume-fraction contours of an air bubble rising through water, shown at t = 0 and t ≈ 0.10 s, next to the scaled residuals plot" class="project-img" loading="lazy">
-        <figcaption>Click to enlarge</figcaption>
-      </figure>
-      <div class="case-intro" style="padding-bottom: 2.5rem;">
-        <div class="project-tags">
-          <span class="tag">CFD</span>
-          <span class="tag">Ansys Fluent</span>
-          <span class="tag">Multiphase Flow</span>
-          <span class="tag">Course Project</span>
-        </div>
-        <h3>Slug Bubble Dynamics — CFD Simulation</h3>
-        <p>
-          A CFD course project at Punjab Engineering College, Chandigarh. We simulated an air bubble rising through water in a vertical channel to study how slug bubbles form, move and change shape.
-        </p>
-        <ul class="case-facts">
-          <li><strong>Setup:</strong> 2D transient multiphase model in Ansys Fluent (VOF), air and water, gravity at −9.81 m/s², k-ω SST turbulence.</li>
-          <li><strong>Mesh:</strong> 78,804 quad cells, minimum orthogonal quality 1, maximum aspect ratio 1.42.</li>
-          <li><strong>Solver:</strong> SIMPLE pressure–velocity coupling, PRESTO! pressure, second-order upwind momentum, Geo-Reconstruct volume fraction, time step 0.0001 s.</li>
-          <li><strong>Result:</strong> the round bubble deforms into a cap shape as it rises. All residuals converged below 1e-3.</li>
-        </ul>
-        <a href="assets/slug-bubble-report.docx" download class="btn btn-outline" style="margin-top: 1.5rem; width: fit-content;">Download Project Report (Word) ↓</a>
-      </div>
-    </div>
-
-    <!-- CAD PROJECTS GRID -->
-    <div class="projects-grid">
-      <div class="project-card reveal">
-        <video class="project-video" src="assets/belt-tightener-animation.mp4" poster="assets/belt-tightener-animation-poster.jpg" autoplay muted loop playsinline aria-label="Animation of the Belt Tightener assembly moving"></video>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">CAD</span>
-            <span class="tag">Assembly</span>
-          </div>
-          <h3>Belt Tightener Assembly</h3>
-          <p>A 10-part mechanical assembly featuring a frame, bracket, pulley, shaft, bushings, and fasteners — all modelled with precise tolerances and documented with professional engineering drawings.</p>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <img src="assets/belt-tightener-2.jpg" alt="Belt Tightener frame detail drawing" class="project-img">
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">Technical Drawing</span>
-            <span class="tag">Detailing</span>
-          </div>
-          <h3>Frame — Detail Drawing</h3>
-          <p>Detailed engineering drawing of the belt tightener frame with section views (A-A, B-B), full dimensioning, and an isometric render at 1:1 scale.</p>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <video class="project-video" src="assets/standing-desk.mp4" poster="assets/standing-desk-poster.jpg" autoplay muted loop playsinline aria-label="Animation of the tabletop standing desk being assembled"></video>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">CAD</span>
-            <span class="tag">Assembly</span>
-            <span class="tag">Animation</span>
-          </div>
-          <h3>Tabletop Standing Desk</h3>
-          <p>A desktop stand that turns a normal table into a standing desk. Two flat panels and a top shelf slot together, shown in an assembly animation.</p>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <video class="project-video" src="assets/spark-plug-opener.mp4" poster="assets/spark-plug-opener-poster.jpg" autoplay muted loop playsinline aria-label="Rotating render of the spark plug bottle opener"></video>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">CAD</span>
-            <span class="tag">Product Design</span>
-          </div>
-          <h3>Spark Plug Bottle Opener</h3>
-          <p>A bottle opener modelled in the shape of a spark plug, with the threads, hex nut and insulator ribs modelled in detail.</p>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <img src="assets/cad-portfolio-cover.jpg" alt="CAD portfolio projects overview" class="project-img">
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">FreeCAD</span>
-            <span class="tag">Fusion 360</span>
-          </div>
-          <h3>Additional CAD Work</h3>
-          <p>Further projects include a bicycle stem, bicycle hub, HVAC duct system layout, and various mechanical components — created in FreeCAD and Fusion 360 using Part Design, Draft, Assembly, and Fasteners workbenches.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- CREATIVE VENTURES -->
-  <section id="ventures">
-    <div class="reveal">
-      <div class="section-label">03 — Ventures</div>
-      <h2 class="section-title">Creative Businesses & Experiments</h2>
-      <p class="section-desc">
-        Not every venture succeeds — but each one taught me something invaluable. Here are the businesses and experiments I pursued.
-      </p>
-    </div>
-
-    <!-- AR BUSINESS -->
-    <div class="project-feature reveal">
-      <div class="feature-images">
-        <div style="grid-column: span 2; background: var(--placeholder); padding: 0; position: relative; width: 100%; padding-top: 56.25%;">
-          <iframe src="https://www.youtube.com/embed/qpLfOV4jzOw" title="Rubbal Studio — Augmented Reality Services" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
-        </div>
-      </div>
-      <div class="feature-body">
-        <div class="project-tags">
-          <span class="tag">Augmented Reality</span>
-          <span class="tag">Business</span>
-          <span class="tag">2024</span>
-        </div>
-        <h3>Rubbal Studio — Augmented Reality Services</h3>
-        <p>
-          Launched an augmented reality business towards the end of college, offering custom social media filters and AR experiences for brands.
-        </p>
-        <p>
-          Built using JavaScript, Lens Studio, Spark AR Studio, and visual scripting. Created advertising videos with Photoshop, video editing tools, Canva, and incorporated 3D modelling for immersive effects.
-        </p>
-        <a href="https://www.snapchat.com/@jagbir.singh17" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top: 1rem; width: fit-content;">View My AR Filters on Snapchat ↗</a>
-      </div>
-    </div>
-
-    <div class="projects-grid">
-      <div class="project-card reveal">
-        <img src="assets/relief-portrait.jpg" alt="3D relief portrait artwork" class="project-img">
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">Blender</span>
-            <span class="tag">3D Printing</span>
-            <span class="tag">AI Tools</span>
-          </div>
-          <h3>Photo-to-Relief Portrait Art</h3>
-          <p>Developed a process to convert photographs into 3D pop-relief portrait artwork using Blender, AI tools, and 3D printing. Explored this as a business venture — a valuable learning experience in product-market fit.</p>
-          <div class="lesson">Lesson: Great technique doesn't guarantee market demand. Validate before scaling.</div>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div style="height: 240px; overflow: hidden; background: var(--placeholder); position: relative;">
-          <iframe src="https://www.youtube.com/embed/L9hRUYYiNP4" title="Photo to Chocolate Concept" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width: 100%; height: 100%;"></iframe>
-        </div>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="tag">Product Design</span>
-            <span class="tag">Concept</span>
-          </div>
-          <h3>Photo-to-Chocolate Concept</h3>
-          <p>Experimented with turning photographs into chocolate moulds — combining food design with digital fabrication. Explored commercial viability but ultimately pivoted.</p>
-          <div class="lesson">Lesson: Fail fast, learn faster. Every dead end sharpens your sense of direction.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- EXPERIENCE / JOURNEY -->
-  <section id="experience">
-    <div class="reveal">
-      <div class="section-label">04 — Journey</div>
-      <h2 class="section-title">How I Got Here</h2>
-      <p class="section-desc">
-        A non-linear path through construction management, failed startups, self-taught design, and AI products.
-      </p>
-    </div>
-
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="timeline-year">Latest</div>
-        <h3>AI German Tutor</h3>
-        <p>
-          Built an AI-powered web app and Netflix browser extension for learning German. The extension annotates subtitles with grammar and context-aware meanings; the web app gives personalised writing practice and corrections.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-year">House Renovation</div>
-        <h3>Full Renovation Management</h3>
-        <p>
-          Took on full responsibility for a residential renovation project. Managed labour, controlled costs, coordinated masons and tradespeople, and made critical design decisions — including the staircase that I designed from scratch using YouTube tutorials.
-        </p>
-        <p style="margin-top: 0.5rem; color: var(--text-dim); font-size: 0.95rem;">
-          This experience taught me to evaluate every decision through the lens of cost vs. investment — a mindset I carry into all my work.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-year">2024 — College</div>
-        <h3>Augmented Reality Business</h3>
-        <p>
-          Started Rubbal Studio near the end of college — creating custom AR filters and brand experiences using JavaScript, Lens Studio, Spark AR, and video production tools.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-year">Creative Experiments</div>
-        <h3>3D Relief Portraits & Chocolate Art</h3>
-        <p>
-          Explored turning photos into 3D-printed relief art and chocolate moulds. Both taught me about prototyping, production workflows, and the gap between a cool idea and a viable product.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-year">Ongoing</div>
-        <h3>CAD & Engineering Design</h3>
-        <p>
-          Continuously building CAD skills using FreeCAD and Fusion 360 — from mechanical assemblies to architectural drawings. Proficient in Part Design, Draft, Assembly, Tech Draw, and Fasteners workbenches.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="reveal">
-      <div class="section-label">05 — Skills</div>
-      <h2 class="section-title">What I Work With</h2>
-    </div>
-
-    <div class="skills-grid reveal">
-      <div class="skill-group">
-        <h4>CAD & Engineering</h4>
-        <ul>
-          <li>FreeCAD</li>
-          <li>Fusion 360</li>
-          <li>Technical Drawing</li>
-          <li>Part Design & Assembly</li>
-          <li>2D Drafting</li>
-          <li>Ansys Fluent (CFD)</li>
-        </ul>
-      </div>
-
-      <div class="skill-group">
-        <h4>3D & Creative</h4>
-        <ul>
-          <li>Blender</li>
-          <li>3D Printing</li>
-          <li>AI-assisted Design</li>
-          <li>Photoshop</li>
-          <li>Canva</li>
-        </ul>
-      </div>
-
-      <div class="skill-group">
-        <h4>AR & Development</h4>
-        <ul>
-          <li>JavaScript</li>
-          <li>Lens Studio</li>
-          <li>Spark AR Studio</li>
-          <li>Visual Scripting</li>
-          <li>Video Editing</li>
-        </ul>
-      </div>
-
-      <div class="skill-group">
-        <h4>AI & Software</h4>
-        <ul>
-          <li>AI-powered Web Apps</li>
-          <li>Browser Extensions</li>
-          <li>Prompt Design</li>
-          <li>Product Design</li>
-          <li>UI/UX</li>
-        </ul>
-      </div>
-
-      <div class="skill-group">
-        <h4>Project Management</h4>
-        <ul>
-          <li>Labour Management</li>
-          <li>Cost Estimation</li>
-          <li>On-site Coordination</li>
-          <li>Vendor Negotiation</li>
-          <li>Cost vs. Investment Analysis</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section">
-    <div class="reveal">
-      <div class="section-label">06 — Contact</div>
-      <h2 class="section-title">Let's Work Together</h2>
-      <p style="color: var(--text-dim); margin-bottom: 2rem; font-size: 1.05rem;">
-        Open to opportunities in AI products, CAD design, engineering, and creative technology.
-      </p>
-      <a href="mailto:jagbir.singh.contact@gmail.com" class="contact-email">jagbir.singh.contact@gmail.com</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>&copy; 2026 Jagbir Singh. Built with purpose.</p>
-  </footer>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
-    <img src="" alt="Enlarged view" id="lightboxImg">
-    <div class="lb-caption" id="lbCaption"></div>
-    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
+  <div class="skills" aria-label="Skills">
+    <div class="skill-line"><span class="skill-label">MECHANICAL</span><p class="skill-text">Mechanical design / 3D CAD modelling / Assemblies / Engineering drawings / GD&amp;T / DFMA / FEA / FEM / CFD simulation / Meshing</p></div>
+    <div class="skill-line"><span class="skill-label">SOFTWARE</span><p class="skill-text">SolidWorks / Fusion 360 / FreeCAD / ANSYS (Fluent) / Blender / 3D printing</p></div>
+    <div class="skill-line"><span class="skill-label">OTHER</span><p class="skill-text">Python / MATLAB / JavaScript / Microsoft Office (Excel, Word, PowerPoint) / AI tools / Video editing / Project &amp; cost management</p></div>
   </div>
 
-  <script>
-    // Hamburger menu
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
+  <section id="projects">
+    <h2>Engineering projects</h2>
+    <div class="projects">
 
-    // Close mobile menu on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
+      <article class="project">
+        <div class="thumb"><video src="assets/belt-tightener-animation.mp4" poster="assets/belt-tightener-animation-poster.jpg" autoplay muted loop playsinline aria-label="Belt Tightener assembly animation"></video></div>
+        <div class="project-body">
+          <h3>Belt Tightener Assembly</h3>
+          <p>10-part belt tensioner: frame, bracket, pulley, shaft, bushings and fasteners. Includes a motion animation and a <a href="assets/belt-tightener-2.jpg">detail drawing</a> of the frame with section views.</p>
+          <p class="skills-used">Fusion 360 · Assembly &amp; joints · Motion animation · Technical drawing</p>
+        </div>
+      </article>
 
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      <article class="project">
+        <div class="thumb"><video src="assets/standing-desk.mp4" poster="assets/standing-desk-poster.jpg" autoplay muted loop playsinline aria-label="Tabletop standing desk assembly animation"></video></div>
+        <div class="project-body">
+          <h3>Tabletop Standing Desk</h3>
+          <p>A stand that turns a normal table into a standing desk. Two flat panels and a top shelf slot together without fasteners.</p>
+          <p class="skills-used">Fusion 360 · Assembly · Animation · Product design</p>
+        </div>
+      </article>
 
-    reveals.forEach(el => observer.observe(el));
+      <article class="project">
+        <div class="thumb"><video src="assets/spark-plug-opener.mp4" poster="assets/spark-plug-opener-poster.jpg" autoplay muted loop playsinline aria-label="Spark plug bottle opener rotating render"></video></div>
+        <div class="project-body">
+          <h3>Spark Plug Bottle Opener</h3>
+          <p>A bottle opener shaped like a spark plug, with the threads, hex nut and insulator ribs modelled in detail.</p>
+          <p class="skills-used">Fusion 360 · Part modelling · Product design</p>
+        </div>
+      </article>
 
-    // Lightbox for images
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
+      <article class="project">
+        <a class="thumb" href="assets/slug-bubble-cover.jpg"><img src="assets/slug-bubble-cover.jpg" alt="Ansys Fluent volume-fraction contours of a rising air bubble" loading="lazy"></a>
+        <div class="project-body">
+          <h3>Slug Bubble Dynamics — CFD</h3>
+          <p>Air bubble rising through water in a vertical channel. 2D transient VOF model on a 78,804-cell mesh; residuals converged below 1e-3. <a class="more" href="assets/slug-bubble-report.docx">Report (Word)</a></p>
+          <p class="skills-used">Ansys Fluent · CFD · Meshing · Multiphase flow</p>
+        </div>
+      </article>
 
-    const lbCaption = document.getElementById('lbCaption');
-    let gallery = [], gIndex = 0;
+      <article class="project">
+        <a class="thumb" href="assets/staircase-drawing.jpg"><img src="assets/staircase-drawing.jpg" alt="2D CAD plan of the residential staircase" loading="lazy"></a>
+        <div class="project-body">
+          <h3>Residential Staircase</h3>
+          <p>2D plan with 10'8" rise, 7" risers and 10" treads. Built on site in concrete from my drawing (<a href="assets/staircase-finished-1.jpg">photo</a>).</p>
+          <p class="skills-used">FreeCAD Sketcher · TechDraw · Dimensioning · Site coordination</p>
+        </div>
+      </article>
 
-    function showImage(i) {
-      gIndex = (i + gallery.length) % gallery.length;
-      const img = gallery[gIndex];
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      const cap = img.closest('figure')?.querySelector('figcaption');
-      const count = gallery.length > 1 ? `${gIndex + 1} / ${gallery.length}  ·  ` : '';
-      lbCaption.textContent = cap && gallery.length > 1 ? count + cap.textContent : '';
-    }
+      <article class="project">
+        <a class="thumb" href="assets/bicycle-hub.jpg"><img src="assets/bicycle-hub.jpg" alt="Bicycle hub CAD model" loading="lazy"></a>
+        <div class="project-body">
+          <h3>Bicycle Hub</h3>
+          <p>Hub with flanges, axle and bearing seats, shown in isometric, front and exploded views.</p>
+          <p class="skills-used">FreeCAD · Part Design · Assembly</p>
+        </div>
+      </article>
 
-    function openLightbox(imgs, i) {
-      gallery = imgs;
-      lightbox.classList.toggle('gallery', imgs.length > 1);
-      showImage(i);
-      lightbox.classList.add('active');
-    }
+      <article class="project">
+        <a class="thumb" href="assets/bicycle-pedal.jpg"><img src="assets/bicycle-pedal.jpg" alt="Bicycle pedal CAD model" loading="lazy"></a>
+        <div class="project-body">
+          <h3>Bicycle Pedal</h3>
+          <p>Flat pedal made of several parts, with a bearing housing and tread grip.</p>
+          <p class="skills-used">FreeCAD · Part Design · Parametric constraints</p>
+        </div>
+      </article>
 
-    document.querySelectorAll('.project-img, .feature-images img, .gallery-row img').forEach(img => {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const group = img.closest('.case-shots');
-        if (group) {
-          const imgs = [...group.querySelectorAll('img')];
-          openLightbox(imgs, imgs.indexOf(img));
-        } else {
-          openLightbox([img], 0);
-        }
-      });
-    });
+      <article class="project">
+        <a class="thumb" href="assets/bicycle-stem.jpg"><img src="assets/bicycle-stem.jpg" alt="Bicycle stem CAD model" loading="lazy"></a>
+        <div class="project-body">
+          <h3>Bicycle Stem</h3>
+          <p>Parametric stem with the handlebar clamp and steerer interface.</p>
+          <p class="skills-used">FreeCAD · Part Design</p>
+        </div>
+      </article>
 
-    document.querySelectorAll('.shots-more').forEach(btn => {
-      btn.addEventListener('click', () => {
-        openLightbox([...btn.closest('.case-shots').querySelectorAll('img')], 0);
-      });
-    });
+      <article class="project">
+        <a class="thumb" href="assets/hvac-ducts.jpg"><img src="assets/hvac-ducts.jpg" alt="HVAC duct layout with insulation" loading="lazy"></a>
+        <div class="project-body">
+          <h3>HVAC Duct Layout</h3>
+          <p>Duct route drafted as a layout, ducts placed from the FreeCAD library, then insulation added.</p>
+          <p class="skills-used">FreeCAD Draft · Part Design</p>
+        </div>
+      </article>
 
-    document.getElementById('lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showImage(gIndex - 1); });
-    document.getElementById('lbNext').addEventListener('click', (e) => { e.stopPropagation(); showImage(gIndex + 1); });
-    lightboxImg.addEventListener('click', (e) => { if (gallery.length > 1) { e.stopPropagation(); showImage(gIndex + 1); } });
+      <article class="project">
+        <a class="thumb" href="assets/wall-lamp.jpg"><img src="assets/wall-lamp.jpg" alt="Outdoor wall lamp render" loading="lazy"></a>
+        <div class="project-body">
+          <h3>Outdoor Wall Lamp</h3>
+          <p>Wall-mounted lantern with a metal frame and glass panels, modelled and rendered.</p>
+          <p class="skills-used">3D modelling · Rendering</p>
+        </div>
+      </article>
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') lightbox.classList.remove('active');
-      if (e.key === 'ArrowRight' && gallery.length > 1) showImage(gIndex + 1);
-      if (e.key === 'ArrowLeft' && gallery.length > 1) showImage(gIndex - 1);
-    });
+    </div>
+  </section>
 
-    lightbox.addEventListener('click', () => {
-      lightbox.classList.remove('active');
-    });
+  <section id="other">
+    <h2>Other projects &amp; ventures</h2>
+    <p class="section-note">Outside mechanical engineering.</p>
+    <div class="others">
 
-    // Smooth nav background on scroll
-    window.addEventListener('scroll', () => {
-      const nav = document.querySelector('nav');
-      if (window.scrollY > 50) {
-        nav.style.borderBottomColor = 'var(--border)';
-      } else {
-        nav.style.borderBottomColor = 'var(--border)';
-      }
-    });
-  </script>
+      <article class="other">
+        <div class="other-media"><img src="assets/german-ext-annotations.jpg" alt="German tutor browser extension annotating Netflix subtitles" loading="lazy"></div>
+        <h3>AI German Tutor</h3>
+        <p>Web app and Netflix browser extension that explain German grammar and correct writing using AI.</p>
+        <p class="skills-used">JavaScript · AI APIs · UI design</p>
+        <a class="more" href="https://www.youtube.com/watch?v=rqeD-rA6rO0" target="_blank" rel="noopener">Watch demo ↗</a>
+      </article>
+
+      <article class="other">
+        <div class="other-media"><iframe src="https://www.youtube.com/embed/qpLfOV4jzOw" title="Rubbal Studio — Augmented Reality Services" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>Rubbal Studio — AR filters</h3>
+        <p>Augmented reality business: custom Snapchat and Instagram filters for brands.</p>
+        <p class="skills-used">Lens Studio · Spark AR · JavaScript · Video editing</p>
+        <a class="more" href="https://www.snapchat.com/@jagbir.singh17" target="_blank" rel="noopener">My filters on Snapchat ↗</a>
+      </article>
+
+      <article class="other">
+        <div class="other-media"><img src="assets/relief-portrait.jpg" alt="3D-printed relief portrait" loading="lazy"></div>
+        <h3>Photo-to-Relief Portraits</h3>
+        <p>Turned photos into 3D-printed relief portraits and tested it as a small business.</p>
+        <p class="skills-used">Blender · 3D printing · AI tools</p>
+      </article>
+
+      <article class="other">
+        <div class="other-media"><iframe src="https://www.youtube.com/embed/L9hRUYYiNP4" title="Photo to Chocolate Concept" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>Photo-to-Chocolate Concept</h3>
+        <p>Tested turning photos into chocolate moulds as a product idea.</p>
+        <p class="skills-used">Digital fabrication · Product concept</p>
+      </article>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <span>Open to Mechanical Engineer, Design Engineer and CAD roles.</span>
+    <a href="mailto:jagbir.singh.contact@gmail.com">jagbir.singh.contact@gmail.com</a>
+  </footer>
+
+</div>
+<script>
+  // Some phones block autoplay until muted is set as a property.
+  document.querySelectorAll('video[autoplay]').forEach(function (v) {
+    v.muted = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+</script>
 </body>
 </html>
