@@ -38,24 +38,24 @@
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 5% 72px; }
 
     /* Header */
-    header { padding: 64px 0 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; }
-    .intro { flex: 1 1 460px; min-width: 0; }
-    .tools { flex: 1 1 400px; min-width: 0; max-width: 520px; }
+    header { padding: 64px 0 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 56px; }
+    .intro { flex: 1 1 380px; min-width: 0; }
+    .tools { flex: 0 1 440px; min-width: 300px; margin-left: auto; }
     .tools-label { margin: 0 0 14px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.1em; }
-    .tool-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-    .tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px 8px; color: var(--soft); background: rgba(230,238,247,0.04); border: 1px solid var(--line); border-radius: 8px; }
+    .tool-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    .tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px; color: var(--soft); background: rgba(230,238,247,0.04); border: 1px solid var(--line); border-radius: 8px; }
     .tool svg { fill: currentColor; display: block; height: 100%; width: auto; max-width: 100%; }
     .tool-logo { display: flex; align-items: center; justify-content: center; }
-    .tool-xl { grid-column: span 3; height: 150px; }
-    .tool-lg { grid-column: span 3; height: 110px; }
-    .tool-sm { grid-column: span 2; height: 88px; }
-    .tool-xl .tool-logo { height: 64px; }
-    .tool-lg .tool-logo { height: 40px; }
-    .tool-sm .tool-logo { height: 32px; }
-    .tool-wide .tool-logo { height: 26px; }
-    .tool-word { font-family: var(--head); font-weight: 700; font-size: 17px; letter-spacing: 0.04em; line-height: 32px; }
-    .tool-name { font-family: var(--mono); font-size: 12px; color: var(--dim); }
-    .tool-xl .tool-name { font-size: 14px; color: var(--text); }
+    .tool-xl { grid-column: span 3; height: 117px; }
+    .tool-lg { grid-column: span 3; height: 89px; }
+    .tool-sm { grid-column: span 2; height: 77px; }
+    .tool-xl .tool-logo { height: 46px; }
+    .tool-lg .tool-logo { height: 30px; }
+    .tool-sm .tool-logo { height: 24px; }
+    .tool-wide .tool-logo { height: 20px; }
+    .tool-word { font-family: var(--head); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; line-height: 24px; }
+    .tool-name { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .tool-xl .tool-name { font-size: 13px; color: var(--text); }
     .eyebrow { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
     h1 { margin: 0; font-family: var(--head); font-size: clamp(44px, 6.5vw, 76px); line-height: 1; letter-spacing: -0.02em; }
     .role { margin: 14px 0 0; font-size: 22px; font-weight: 600; }
@@ -105,8 +105,7 @@
     @media (max-width: 560px) {
       .thumb { width: 100%; height: 190px; }
       .skill-label { width: 100%; }
-      .tool-xl { height: 120px; }
-      .tool-xl .tool-logo { height: 48px; }
+      .tools { flex-basis: 100%; margin-left: 0; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
