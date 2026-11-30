@@ -65,6 +65,8 @@
     .thumb img, .thumb video { width: 100%; height: 100%; display: block; }
     .thumb img { object-fit: cover; }
     .thumb video { object-fit: contain; }
+    .thumb-pair { display: flex; gap: 2px; background: var(--line); }
+    .thumb-pair a { flex: 1 1 0; min-width: 0; display: block; background: #FFFFFF; }
     .project-body { flex: 1 1 220px; min-width: 0; }
     .project h3 { margin: 0; font-size: 17px; font-weight: 600; }
     .project p { margin: 5px 0 8px; font-size: 14px; color: var(--soft); }
@@ -152,10 +154,13 @@
       </article>
 
       <article class="project">
-        <a class="thumb" href="assets/staircase-drawing.jpg"><img src="assets/staircase-drawing.jpg" alt="2D CAD plan of the residential staircase" loading="lazy"></a>
+        <div class="thumb thumb-pair">
+          <a href="assets/staircase-drawing.jpg"><img src="assets/staircase-drawing.jpg" alt="2D CAD plan of the residential staircase" loading="lazy"></a>
+          <a href="assets/staircase-finished-1.jpg"><img src="assets/staircase-finished-1.jpg" alt="Finished concrete staircase built from the drawing" loading="lazy"></a>
+        </div>
         <div class="project-body">
           <h3>Residential Staircase</h3>
-          <p>2D plan with 10'8" rise, 7" risers and 10" treads. Built on site in concrete from my drawing (<a href="assets/staircase-finished-1.jpg">photo</a>).</p>
+          <p>2D plan with 10'8" rise, 7" risers and 10" treads. Built on site in concrete from my drawing.</p>
           <p class="skills-used">FreeCAD Sketcher · TechDraw · Dimensioning · Site coordination</p>
         </div>
       </article>
@@ -201,7 +206,7 @@
         <div class="project-body">
           <h3>Outdoor Wall Lamp</h3>
           <p>Wall-mounted lantern with a metal frame and glass panels, modelled and rendered.</p>
-          <p class="skills-used">3D modelling · Rendering</p>
+          <p class="skills-used">Fusion 360 · 3D modelling · Rendering</p>
         </div>
       </article>
 
