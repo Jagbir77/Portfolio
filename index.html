@@ -297,6 +297,14 @@
       transition: filter 0.4s ease;
     }
 
+    .project-video {
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+
     .project-card:hover .project-img {
       filter: grayscale(0%);
     }
@@ -1064,7 +1072,7 @@
     <!-- CAD PROJECTS GRID -->
     <div class="projects-grid">
       <div class="project-card reveal">
-        <img src="assets/belt-tightener-1.jpg" alt="Belt Tightener assembly exploded view" class="project-img">
+        <video class="project-video" src="assets/belt-tightener-animation.mp4" poster="assets/belt-tightener-animation-poster.jpg" autoplay muted loop playsinline aria-label="Animation of the Belt Tightener assembly moving"></video>
         <div class="project-body">
           <div class="project-tags">
             <span class="tag">CAD</span>
@@ -1084,6 +1092,31 @@
           </div>
           <h3>Frame — Detail Drawing</h3>
           <p>Detailed engineering drawing of the belt tightener frame with section views (A-A, B-B), full dimensioning, and an isometric render at 1:1 scale.</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <video class="project-video" src="assets/standing-desk.mp4" poster="assets/standing-desk-poster.jpg" autoplay muted loop playsinline aria-label="Animation of the tabletop standing desk being assembled"></video>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">CAD</span>
+            <span class="tag">Assembly</span>
+            <span class="tag">Animation</span>
+          </div>
+          <h3>Tabletop Standing Desk</h3>
+          <p>A desktop stand that turns a normal table into a standing desk. Two flat panels and a top shelf slot together, shown in an assembly animation.</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <video class="project-video" src="assets/spark-plug-opener.mp4" poster="assets/spark-plug-opener-poster.jpg" autoplay muted loop playsinline aria-label="Rotating render of the spark plug bottle opener"></video>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">CAD</span>
+            <span class="tag">Product Design</span>
+          </div>
+          <h3>Spark Plug Bottle Opener</h3>
+          <p>A bottle opener modelled in the shape of a spark plug, with the threads, hex nut and insulator ribs modelled in detail.</p>
         </div>
       </div>
 
