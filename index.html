@@ -82,6 +82,12 @@
     .thumb img, .thumb video { width: 100%; height: 100%; display: block; }
     .thumb img { object-fit: cover; }
     .thumb video { object-fit: contain; }
+    .project.featured { flex-basis: 100%; }
+    .project.featured .thumb { width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; }
+    .project.featured .thumb video { object-fit: cover; }
+    .project.featured .project-body { flex-basis: 280px; }
+    .project.featured ul { margin: 4px 0 10px; padding-left: 18px; font-size: 14px; color: var(--soft); }
+    .project.featured li { margin: 3px 0; }
     .thumb-pair { display: flex; gap: 2px; background: var(--line); }
     .thumb-pair a { flex: 1 1 0; min-width: 0; display: block; background: #FFFFFF; }
     .project-body { flex: 1 1 220px; min-width: 0; }
@@ -148,6 +154,22 @@
   <section id="projects">
     <h2>Engineering projects</h2>
     <div class="projects">
+
+      <article class="project featured">
+        <div class="thumb"><video src="assets/v6-engine-assembly.mp4" poster="assets/v6-engine-assembly-poster.jpg" autoplay muted loop playsinline aria-label="V6 engine assembly in SolidWorks, with the crank turning the camshafts"></video></div>
+        <div class="project-body">
+          <h3>V6 Engine Assembly</h3>
+          <p>A complete V6 engine built in SolidWorks by modelling each part separately and then joining them into one working assembly. In the video, turning the crankshaft pulley drives the timing belt, which turns all four camshafts and moves the rocker arms on both cylinder banks.</p>
+          <ul>
+            <li><strong>Engine core:</strong> engine block with two cylinder heads set in a V layout</li>
+            <li><strong>Valve train:</strong> double overhead camshafts on each bank (four in total), cam lobes and rocker arms for every cylinder</li>
+            <li><strong>Timing drive:</strong> crankshaft pulley, four camshaft pulleys, idler and tensioner pulleys and the timing belt</li>
+            <li><strong>Exhaust:</strong> a header for each bank, with three pipes merging into one outlet flange</li>
+            <li><strong>Mates:</strong> concentric, coincident and mechanical mates connect the parts, so the crank and the camshafts turn together in time</li>
+          </ul>
+          <p class="skills-used">SolidWorks · Part modelling · Large assembly · Mates &amp; mechanisms · Valve train layout</p>
+        </div>
+      </article>
 
       <article class="project">
         <div class="thumb"><video src="assets/belt-tightener-animation.mp4" poster="assets/belt-tightener-animation-poster.jpg" autoplay muted loop playsinline aria-label="Belt Tightener assembly animation"></video></div>
